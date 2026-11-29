@@ -18,7 +18,7 @@ Palabras clave: ["Java", "Spring Boot", "Quarkus", "Kubernetes", "Configuración
 
 Cambiar una dirección IP, un puerto de base de datos, un tiempo de espera o una credencial de seguridad parece sencillo hasta que te das cuenta que son varias las aplicaciones que dependen de ese mismo valor y el cambio afecta todo producción. ¿Dónde se debe administrar? ¿Quién puede validar el cambio y aprobarlo? ¿La aplicación lo debe recibir al iniciar, al reiniciarse o mientras continúa atendiendo solicitudes en caliente? ¿Cómo se verifica y cómo se revierte?
 
-Externalizar la configuración permite que una misma aplicación se ejecute en distintos entornos sin incluir todos sus valores dentro del artefacto. Pero centralizarla o gestionarla en GIT, Kubernetes o un servicio Cloud NO resuelve todas las preguntas.
+Externalizar la configuración permite que una misma aplicación se ejecute en distintos entornos sin incluir todos sus valores dentro del artefacto. Pero centralizarla o gestionarla en GIT, Kubernetes o un servicio Cloud no resuelve todas las preguntas.
 
 La estrategia de cambio también debe incluir el alcance del mismo, el mecanismo de entrega, la seguridad y el comportamiento esperado de la aplicación durante una actualización.
 
@@ -37,17 +37,17 @@ Al leer este artículo podrá tener una comprensión y visión general de cómo:
 
 ## 3. Conceptos clave
 
-### Una Configuración NO es lo mismo que un secreto
+### Un valor de Configuración no es lo mismo que un secreto
 
 La configuración incluye parámetros que cambian entre entornos o que conviene ajustar sin reconstruir el artefacto: una URL, un límite de concurrencia, un tiempo de espera o el nombre de un tema de mensajería. Un secreto es un valor confidencial, como una contraseña, una clave privada o un token. 
 
-NO basta con ocultar el valor en un archivo de propiedades, también es importante controlar quién puede leerlo, cómo se distribuye, cuánto tiempo vive y cómo se actualiza.
+No basta con ocultar el valor en un archivo de propiedades, también es importante controlar quién puede leerlo, cómo se distribuye, cuánto tiempo vive y cómo se actualiza.
 
-### Configuración NO es descubrimiento de servicios
+### La Configuración no implica descubrimiento de servicios
 
 Un nombre DNS o una URL pueden aparecer como valores de configuración, pero resolver a qué instancia enviar cada solicitud es otra responsabilidad. Kubernetes Service, un Balanceador de carga, un Gateway o una Malla de servicios pueden encargarse del descubrimiento y el enrutamiento.
 
-Si cambia un registro DNS, el efecto o la respuesta de un aplicativo puede depender del TTL, de las cachés del resolver y del runtime, o de las conexiones ya abiertas. Actualizar un archivo central NO garantiza que la aplicación actualice de inmediato una conexión existente o resuelva otra vez el nombre. Para ese tipo de cambios se debe tener en cuenta el valor de registro del DNS, permisos de red, cachés, tiempos de conexión, reintentos y pools de conexiones.
+Si cambia un registro DNS, el efecto o la respuesta de un aplicativo puede depender del TTL, de las cachés del resolver y del runtime, o de las conexiones ya abiertas. Actualizar un archivo central no garantiza que la aplicación actualice de inmediato una conexión existente o resuelva otra vez el nombre. Para ese tipo de cambios se debe tener en cuenta el valor de registro del DNS, permisos de red, cachés, tiempos de conexión, reintentos y pools de conexiones.
 
 ### Etapas de una actualización
 
@@ -56,7 +56,7 @@ Si cambia un registro DNS, el efecto o la respuesta de un aplicativo puede depen
 - El framework enlaza ese valor con una propiedad tipada. 
 - Finalmente, la aplicación debe poder usar el nuevo valor. 
 
-Puede suceder que una configuración esté correctamente actualizada en GIT o Kubernetes Config y que la aplicación todavía NO la haya adoptado, eso depende del mecanismo de entrega y actualización.
+Puede suceder que una configuración esté correctamente actualizada en GIT o Kubernetes Config y que la aplicación todavía no la haya adoptado, eso depende del mecanismo de entrega y actualización.
 
 ```mermaid
 flowchart LR
@@ -96,7 +96,7 @@ catalog:
 En Java 25, un `record` puede representar la configuración de manera simple.
 
 ```java
-package com.example.catalog;
+package com.computerx.catalog;
 
 import java.net.URI;
 import java.time.Duration;
@@ -149,7 +149,7 @@ Spring Boot aplica jerarquía entre fuentes, con ello evita definir el mismo val
 Quarkus recomienda agrupar propiedades relacionadas con `@ConfigMapping`, sobre SmallRye Config. Con el mismo contrato lógico:
 
 ```java
-package com.example.catalog;
+package com.computerx.catalog;
 
 import java.net.URI;
 import java.time.Duration;
@@ -169,7 +169,7 @@ public interface CatalogClientConfig {
 En `application.properties`:
 
 ```properties
-catalog.client.url=${CATALOG_CLIENT_URL:https://catalog.example.test}
+catalog.client.url=${CATALOG_CLIENT_URL:https://catalog.computerx.test}
 catalog.client.timeout=${CATALOG_CLIENT_TIMEOUT:2S}
 ```
 
@@ -202,7 +202,7 @@ catalog-api.yml
 catalog-api-prod.yml
 ```
 
-`application.yml` puede alojar valores compartidos que realmente sean comunes. `catalog-api-prod.yml` puede contener parámetros NO secretos específicos del servicio y del entorno. 
+`application.yml` puede alojar valores compartidos que realmente sean comunes. `catalog-api-prod.yml` puede contener parámetros que no sean secretos específicos del servicio y del entorno. 
 
 Es importante determinar qué archivos deben convertirse en el lugar donde todos escriben: una propiedad global puede ampliar el radio de impacto de un cambio.
 
@@ -269,7 +269,7 @@ En producción, si faltan valores de configuración, es necesario hacer obligato
 
 GIT aporta historial, revisión, etiquetas y posibilidad de apuntar a una rama, etiqueta o un commit determinado. 
 
-GIT NO es un gestor de secretos por defecto. NO se recomienda almacenar credenciales en texto plano en el repositorio. 
+GIT no es un gestor de secretos por defecto. No se recomienda almacenar credenciales en texto plano en el repositorio. 
 
 El cliente obtiene toda la configuración al arrancar; para propagar cambios en procesos existentes se necesita una estrategia adicional de refresco, mensajería o reinicio ante cambios. 
 
@@ -277,7 +277,7 @@ El cliente obtiene toda la configuración al arrancar; para propagar cambios en 
 
 ### 4.3. Entregar valores mediante Kubernetes
 
-Un archivo `ConfigMap` está pensando para almacenar datos NO confidenciales y un archivo `Secret` para almacenar valores sensibles en Base64 pero NO necesariamente cifrados.
+Un archivo `ConfigMap` está pensando para almacenar datos no confidenciales y un archivo `Secret` para almacenar valores sensibles en Base64 pero no necesariamente cifrados.
 
 Se recomienda Aplicar RBAC (Control de acceso basado en Roles) de mínimo privilegio e integrar un gestor externo de secretos.
 
@@ -301,7 +301,7 @@ spec:
     spec:
       containers:
         - name: web-app
-          image: example/web-app:1.0.0
+          image: computerx/web-app:1.0.0
           envFrom:
             - configMapRef:
                 name: catalog-settings
@@ -313,7 +313,7 @@ spec:
                   key: api-key
 ```
 
-Las variables de entorno se establecen cuando se crea el contenedor. Actualizar el ConfigMap o el Secret NO cambia el entorno de un proceso que ya se está ejecutando; normalmente hay que recrear los Pods mediante un despliegue controlado.
+Las variables de entorno se establecen cuando se crea el contenedor. Actualizar el ConfigMap o el Secret no cambia el entorno de un proceso que ya se está ejecutando; normalmente hay que recrear los Pods mediante un despliegue controlado.
 
 Si se monta un ConfigMap o un Secret como volúmen, Kubernetes puede proyectar actualizaciones de forma eventual, pero la aplicación debe volver a leer el archivo para leer el nuevo valor.
 
@@ -375,7 +375,7 @@ La decisión correcta depende de quién administra el dato, cómo llega al proce
 
 GIT es útil como fuente de información versionada y auditable. La actualización de un registro no implica la propagación del cambio.
 
-Diseña y comprueba: dónde queda declarado cada valor de configuración y cómo lo adopta cada instancia. 
+Diseña y valida la estrategía de cambio: dónde queda declarado cada valor de configuración y cómo lo adopta cada instancia. 
 
 ## 8. Referencias
 
