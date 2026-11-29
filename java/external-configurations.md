@@ -89,7 +89,7 @@ En el archivo `application.yaml` se pueden definir valores predeterminados y per
 ```yaml
 catalog:
   client:
-    url: ${CATALOG_CLIENT_URL:https://catalog.example.test}
+    url: ${CATALOG_CLIENT_URL:https://catalog.computerx.test}
     timeout: ${CATALOG_CLIENT_TIMEOUT:2s}
 ```
 
