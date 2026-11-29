@@ -1,0 +1,46 @@
+---
+layout: default
+---
+<main id="main-content" class="article-main">
+  <div class="article-kicker">
+    <span class="kicker-line" aria-hidden="true"></span>
+    Arquitectura · Ingeniería de software
+  </div>
+  <article class="prose">
+    {{ content }}
+  </article>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script>
+<script>
+  const mermaidBlocks = document.querySelectorAll(
+    ".language-mermaid pre code, pre code.language-mermaid"
+  );
+
+  if (mermaidBlocks.length > 0) {
+    mermaidBlocks.forEach((code) => {
+      const sourceBlock = code.closest("div.language-mermaid") || code.closest("pre");
+      const scrollContainer = document.createElement("div");
+      const diagram = document.createElement("pre");
+
+      scrollContainer.className = "diagram-scroll";
+      diagram.className = "mermaid";
+      diagram.textContent = code.textContent.trim();
+      scrollContainer.appendChild(diagram);
+      sourceBlock.replaceWith(scrollContainer);
+    });
+
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "neutral",
+      securityLevel: "strict",
+      flowchart: {
+        useMaxWidth: true
+      }
+    });
+
+    mermaid.run({ querySelector: ".diagram-scroll .mermaid" }).catch((error) => {
+      console.error("No se pudieron renderizar los diagramas Mermaid:", error);
+    });
+  }
+</script>

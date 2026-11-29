@@ -1,0 +1,393 @@
+:root {
+  color-scheme: light;
+  --ink: #14283b;
+  --muted: #627386;
+  --paper: #f4f7fa;
+  --surface: #ffffff;
+  --line: #dce5ed;
+  --teal: #087e8b;
+  --teal-dark: #05616c;
+  --amber: #e7a334;
+  --code: #102235;
+  --shadow: 0 22px 60px rgba(20, 40, 59, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 86% 0, rgba(8, 126, 139, 0.08), transparent 34rem),
+    var(--paper);
+  color: var(--ink);
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--teal-dark);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--teal);
+}
+
+a:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.7rem 1rem;
+  transform: translateY(-160%);
+  border-radius: 0.5rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-shell {
+  width: min(100% - 2.5rem, 1120px);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 92px;
+  border-bottom: 1px solid rgba(98, 115, 134, 0.2);
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(8, 126, 139, 0.2);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.brand-mark svg {
+  width: 29px;
+  height: 29px;
+  fill: var(--teal);
+  stroke: var(--teal);
+  stroke-width: 1.5;
+}
+
+.brand-mark circle {
+  stroke: var(--surface);
+}
+
+.brand-copy {
+  display: grid;
+  gap: 0.16rem;
+}
+
+.brand-name {
+  font-size: 1.03rem;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+}
+
+.brand-description {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.header-label {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.article-main {
+  width: min(100%, 900px);
+  margin: clamp(2.5rem, 7vw, 5.5rem) auto clamp(4rem, 8vw, 7rem);
+}
+
+.article-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 auto 1.2rem;
+  color: var(--teal-dark);
+  font-size: 0.72rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.kicker-line {
+  width: 1.7rem;
+  height: 2px;
+  background: var(--amber);
+}
+
+.prose {
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+  border: 1px solid rgba(220, 229, 237, 0.9);
+  border-radius: 1.1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-size: 1.04rem;
+  line-height: 1.82;
+  overflow-wrap: anywhere;
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: var(--ink);
+  font-weight: 720;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+  scroll-margin-top: 1.5rem;
+}
+
+.prose h1 {
+  margin: 0 0 2rem;
+  font-size: clamp(2rem, 5vw, 3.35rem);
+  line-height: 1.1;
+}
+
+.prose h2 {
+  margin: 3.2rem 0 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--line);
+  font-size: clamp(1.55rem, 3.5vw, 2rem);
+}
+
+.prose h3 {
+  margin: 2.2rem 0 0.8rem;
+  font-size: clamp(1.2rem, 2.8vw, 1.5rem);
+}
+
+.prose h4 {
+  margin: 1.8rem 0 0.65rem;
+  font-size: 1.08rem;
+}
+
+.prose p,
+.prose ul,
+.prose ol {
+  margin: 0 0 1.2rem;
+}
+
+.prose li {
+  padding-left: 0.25rem;
+}
+
+.prose li + li {
+  margin-top: 0.35rem;
+}
+
+.prose li::marker {
+  color: var(--teal);
+}
+
+.prose strong {
+  color: #102235;
+}
+
+.prose blockquote {
+  margin: 1.8rem 0;
+  padding: 0.3rem 0 0.3rem 1.25rem;
+  border-left: 3px solid var(--amber);
+  color: #405469;
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.prose code,
+.prose pre {
+  font-family: "Cascadia Code", Consolas, "Liberation Mono", monospace;
+  font-size: 0.88em;
+}
+
+.prose :not(pre) > code {
+  padding: 0.16em 0.38em;
+  border: 1px solid #e4ebf1;
+  border-radius: 0.35rem;
+  background: #f1f5f8;
+  color: #a23c2c;
+  overflow-wrap: anywhere;
+}
+
+.prose .highlighter-rouge {
+  margin: 1.5rem 0;
+  overflow: hidden;
+  border: 1px solid #223a50;
+  border-radius: 0.75rem;
+  background: var(--code);
+}
+
+.prose .highlighter-rouge pre {
+  margin: 0;
+  padding: 1.2rem 1.35rem;
+  overflow-x: auto;
+  color: #e8eff6;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+
+.prose .highlighter-rouge code {
+  color: inherit;
+}
+
+.diagram-scroll {
+  max-width: 100%;
+  margin: 1.8rem 0 2rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background:
+    linear-gradient(rgba(8, 126, 139, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 126, 139, 0.025) 1px, transparent 1px),
+    #fbfdfe;
+  background-size: 24px 24px;
+}
+
+.diagram-scroll .mermaid {
+  min-width: max-content;
+  margin: 0;
+  padding: 1.5rem;
+  background: transparent;
+  text-align: center;
+  white-space: normal;
+}
+
+.diagram-scroll svg {
+  max-width: none !important;
+  height: auto;
+}
+
+.prose table {
+  display: block;
+  width: 100%;
+  margin: 1.6rem 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.prose th,
+.prose td {
+  min-width: 10rem;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: #eef4f7;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
+.prose hr {
+  height: 1px;
+  margin: 2.5rem 0;
+  border: 0;
+  background: var(--line);
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid rgba(98, 115, 134, 0.2);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.footer-brand {
+  color: var(--ink);
+  font-weight: 750;
+}
+
+@media (max-width: 640px) {
+  .site-shell {
+    width: min(100% - 1.25rem, 1120px);
+  }
+
+  .site-header {
+    min-height: 76px;
+  }
+
+  .brand-description {
+    max-width: 14rem;
+    font-size: 0.68rem;
+  }
+
+  .header-label {
+    display: none;
+  }
+
+  .article-main {
+    margin-top: 2.2rem;
+  }
+
+  .prose {
+    padding: 1.35rem 1.1rem 2rem;
+    border-radius: 0.8rem;
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .prose h2 {
+    margin-top: 2.5rem;
+  }
+
+  .prose .highlighter-rouge pre {
+    padding: 1rem;
+    font-size: 0.78rem;
+  }
+
+  .diagram-scroll .mermaid {
+    padding: 1rem;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

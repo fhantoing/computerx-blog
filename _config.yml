@@ -1,0 +1,11 @@
+title: "ComputerX"
+description: "Arquitectura de Software y desarrollo de Software"
+url: "https://fhantoing.github.io"
+baseurl: "/computerx-blog"
+
+defaults:
+  - scope:
+      path: "java"
+      type: "pages"
+    values:
+      layout: "article"
